@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="KramKit\CheckoutInsights\Model\Experiment">
+        <arguments>
+            <argument name="session" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="KramKit\Checkout\Model\Renderer">
+        <plugin name="kramkit_checkout_insights_render" type="KramKit\CheckoutInsights\Plugin\MeasureCheckout"/>
+    </type>
+    <type name="KramKit\Checkout\Block\Checkout">
+        <plugin name="kramkit_checkout_insights_review" type="KramKit\CheckoutInsights\Plugin\MeasureCheckout"/>
+    </type>
+    <type name="KramKit\Checkout\Model\Config">
+        <plugin name="kramkit_checkout_insights_layout" type="KramKit\CheckoutInsights\Plugin\MeasureCheckout"/>
+    </type>
+    <type name="KramKit\Checkout\Model\Payment">
+        <plugin name="kramkit_checkout_insights_outcome" type="KramKit\CheckoutInsights\Plugin\MeasureCheckout"/>
+    </type>
+</config>

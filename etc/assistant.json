@@ -1,0 +1,15 @@
+{
+    "acl": "KramKit_Checkout::config",
+    "cache_types": [],
+    "fields": {
+        "show_report_methodology": {
+            "path": "kramkit_checkout/insights/show_report_methodology",
+            "title": "Show report methodology",
+            "scopes": [
+                "stores"
+            ],
+            "value": true,
+            "reason": "Help merchants understand what the store view’s layout comparison measures."
+        }
+    }
+}

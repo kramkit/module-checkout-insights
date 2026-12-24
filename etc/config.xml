@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kramkit_checkout>
+            <insights>
+                <enabled>0</enabled>
+                <experiment_code>layout-test</experiment_code>
+                <show_report_methodology>0</show_report_methodology>
+            </insights>
+        </kramkit_checkout>
+    </default>
+</config>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_checkout_insights_daily" resource="default" engine="innodb" comment="Checkout Layout Daily Cohorts">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false"/>
+        <column xsi:type="varchar" name="experiment_code" length="32" nullable="false"/>
+        <column xsi:type="varchar" name="control_layout" length="10" nullable="false"/>
+        <column xsi:type="varchar" name="alternate_layout" length="10" nullable="false"/>
+        <column xsi:type="date" name="cohort_date" nullable="false" comment="UTC Date of First Display"/>
+        <column xsi:type="varchar" name="layout" length="10" nullable="false"/>
+        <column xsi:type="int" name="displays" unsigned="true" nullable="false" default="0"/>
+        <column xsi:type="int" name="reviews" unsigned="true" nullable="false" default="0"/>
+        <column xsi:type="int" name="direct_submissions" unsigned="true" nullable="false" default="0"/>
+        <column xsi:type="int" name="hosted_handoffs" unsigned="true" nullable="false" default="0"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="experiment_code"/>
+            <column name="control_layout"/>
+            <column name="alternate_layout"/>
+            <column name="cohort_date"/>
+            <column name="layout"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_CHECKOUT_INSIGHTS_DAILY_STORE_ID_STORE_STORE_ID"
+                    table="kramkit_checkout_insights_daily" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="KRAMKIT_CHECKOUT_INSIGHTS_DAILY_COHORT_DATE" indexType="btree">
+            <column name="cohort_date"/>
+        </index>
+    </table>
+</schema>
