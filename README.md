@@ -1,5 +1,7 @@
 # KramKit Checkout Insights
 
+> [Guide](https://kramkit.com/extensions/checkout/#KramKit_CheckoutInsights) · [Installation](https://github.com/kramkit/module-checkout-insights/blob/v0.1.0/README.md#install-with-composer) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/)
+
 An optional add-on for KramKit Checkout 0.4.x, 0.5.x or 0.6.x. Compare the configured checkout layout with an alternate on a store view. A new qualifying quote in the Magento checkout session has a 50% chance of receiving either layout. Reloads and form updates keep the assignment for that quote while the experiment configuration is stable.
 
 ## Install with Composer
