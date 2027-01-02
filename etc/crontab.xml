@@ -4,5 +4,8 @@
         <job name="kramkit_checkout_insights_prune" instance="KramKit\CheckoutInsights\Model\DailyCounters" method="prune">
             <schedule>23 3 * * *</schedule>
         </job>
+        <job name="kramkit_checkout_insights_prune_payments" instance="KramKit\CheckoutInsights\Model\PaidOutcomes" method="prune">
+            <schedule>23 3 * * *</schedule>
+        </job>
     </group>
 </config>

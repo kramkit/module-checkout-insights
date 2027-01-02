@@ -13,7 +13,8 @@ class Experiment
     public function __construct(
         private readonly Settings $settings,
         private readonly Session $session,
-        private readonly DailyCounters $counters
+        private readonly DailyCounters $counters,
+        private readonly PaidOutcomes $purchases
     ) {
     }
 
@@ -54,15 +55,24 @@ class Experiment
         }
     }
 
-    public function placed(Quote $quote, bool $hosted): void
+    public function placed(Quote $quote, bool $hosted, string $startedAt): void
     {
         $store = (int)$quote->getStoreId();
         if ($store < 1 || !$this->settings->enabled($store)) {
             return;
         }
-        $assignment = $this->assignments()[$store . ':' . (int)$quote->getId()] ?? null;
+        $quoteId = (int)$quote->getId();
+        $assignment = $this->assignments()[$store . ':' . $quoteId] ?? null;
         if ($assignment && $assignment['comparison'] === $this->settings->comparison($store)) {
-            $this->record($quote, $hosted ? DailyCounters::HOSTED : DailyCounters::DIRECT);
+            try {
+                if (($assignment['payment_measurable'] ?? false)
+                    && $assignment['dimensions']['cohort_date'] >= DailyCounters::firstDay(DailyCounters::RETENTION_DAYS)
+                ) {
+                    $this->purchases->track($quoteId, $assignment['dimensions'], $startedAt);
+                }
+            } finally {
+                $this->record($quote, $hosted ? DailyCounters::HOSTED : DailyCounters::DIRECT);
+            }
         }
     }
 
@@ -84,6 +94,7 @@ class Experiment
         $this->counters->increment($assignment['dimensions'], $event);
         if ($event === DailyCounters::DISPLAY) {
             $assignments[$key]['events'][$event] = true;
+            $assignments[$key]['payment_measurable'] = true;
             $this->session->setData(self::SESSION_KEY, $assignments);
         }
     }

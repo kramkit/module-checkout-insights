@@ -10,10 +10,11 @@ class DailyCounters
 {
     private const TABLE = 'kramkit_checkout_insights_daily';
     public const DISPLAY = 'displays';
+    public const MEASURABLE_DISPLAY = 'measurable_displays';
     public const REVIEW = 'reviews';
     public const DIRECT = 'direct_submissions';
     public const HOSTED = 'hosted_handoffs';
-    public const METRICS = [self::DISPLAY, self::REVIEW, self::DIRECT, self::HOSTED];
+    private const EVENTS = [self::DISPLAY, self::REVIEW, self::DIRECT, self::HOSTED];
     public const RETENTION_DAYS = 90;
 
     public function __construct(private readonly ResourceConnection $resource)
@@ -22,15 +23,23 @@ class DailyCounters
 
     public function increment(array $dimensions, string $event): void
     {
-        if (!in_array($event, self::METRICS, true)) {
+        if (!in_array($event, self::EVENTS, true)) {
             throw new \InvalidArgumentException('Unknown checkout experiment counter.');
         }
         $db = $this->resource->getConnection();
-        $column = $db->quoteIdentifier($event);
+        $increments = [$event => 1];
+        if ($event === self::DISPLAY) {
+            $increments[self::MEASURABLE_DISPLAY] = 1;
+        }
+        $updates = [];
+        foreach ($increments as $metric => $value) {
+            $column = $db->quoteIdentifier($metric);
+            $updates[$metric] = new Expression("LEAST($column + $value, 4294967295)");
+        }
         $db->insertOnDuplicate(
             $this->resource->getTableName(self::TABLE),
-            $dimensions + [$event => 1],
-            [$event => new Expression("LEAST($column + 1, 4294967295)")]
+            $dimensions + $increments,
+            $updates
         );
     }
 
@@ -38,7 +47,7 @@ class DailyCounters
     {
         $db = $this->resource->getConnection();
         $columns = ['layout'];
-        foreach (self::METRICS as $metric) {
+        foreach ([...self::EVENTS, self::MEASURABLE_DISPLAY] as $metric) {
             $columns[$metric] = new Expression('SUM(' . $db->quoteIdentifier($metric) . ')');
         }
         $query = $db->select()->from($this->resource->getTableName(self::TABLE), $columns)

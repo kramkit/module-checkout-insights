@@ -22,7 +22,7 @@
                 <field id="show_report_methodology" translate="label comment" type="select" sortOrder="40" showInDefault="0" showInWebsite="0" showInStore="1" canRestore="1">
                     <label>Show report methodology</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>Add an explanation of the comparison report's counts and direct order rates.</comment>
+                    <comment>Add an explanation of the comparison report's counts and paid purchase rates.</comment>
                 </field>
                 <field id="results" translate="label" sortOrder="50" showInDefault="0" showInWebsite="0" showInStore="1">
                     <label>Comparison results</label>

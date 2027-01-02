@@ -3,6 +3,7 @@
     <module name="KramKit_CheckoutInsights">
         <sequence>
             <module name="KramKit_Checkout"/>
+            <module name="Magento_Sales"/>
         </sequence>
     </module>
 </config>
