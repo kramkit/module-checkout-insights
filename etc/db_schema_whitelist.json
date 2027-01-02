@@ -8,6 +8,7 @@
             "cohort_date": true,
             "layout": true,
             "displays": true,
+            "measurable_displays": true,
             "reviews": true,
             "direct_submissions": true,
             "hosted_handoffs": true
@@ -18,6 +19,26 @@
         "constraint": {
             "PRIMARY": true,
             "KRAMKIT_CHECKOUT_INSIGHTS_DAILY_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "kramkit_checkout_insights_payment": {
+        "column": {
+            "store_id": true,
+            "quote_id": true,
+            "experiment_code": true,
+            "control_layout": true,
+            "alternate_layout": true,
+            "cohort_date": true,
+            "layout": true,
+            "started_at": true
+        },
+        "index": {
+            "IDX_9784D17BE3A83EB66B99D5BF0E43DDB4": true,
+            "KRAMKIT_CHECKOUT_INSIGHTS_PAYMENT_COHORT_DATE": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_CHECKOUT_INSIGHTS_PAYMENT_STORE_ID_STORE_STORE_ID": true
         }
     }
 }

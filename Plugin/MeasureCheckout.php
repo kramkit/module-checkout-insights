@@ -60,10 +60,18 @@ class MeasureCheckout
         return $result;
     }
 
-    public function afterPlace(Payment $subject, ?array $result, Quote $quote): ?array
-    {
+    public function aroundPlace(
+        Payment $subject,
+        callable $proceed,
+        Quote $quote,
+        array $accepted,
+        string $poNumber,
+        array $extras
+    ): ?array {
+        $startedAt = gmdate('Y-m-d H:i:s');
+        $result = $proceed($quote, $accepted, $poNumber, $extras);
         try {
-            $this->experiment->placed($quote, $result !== null);
+            $this->experiment->placed($quote, $result !== null, $startedAt);
         } catch (\Throwable) {
             // A successful submission or handoff must be returned even if the counter fails.
         }

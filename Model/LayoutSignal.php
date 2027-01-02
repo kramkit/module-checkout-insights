@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace KramKit\CheckoutInsights\Model;
 
-/** Conservative descriptive comparison for direct orders, with no change to the storefront. */
+/** Conservative descriptive comparison of paid purchase rates. */
 class LayoutSignal
 {
     public const MINIMUM = 100;
@@ -12,9 +12,9 @@ class LayoutSignal
     {
         $ranges = [];
         foreach (['control' => $control, 'alternate' => $alternate] as $variant => $row) {
-            $n = (int)($row[DailyCounters::DISPLAY] ?? 0);
-            $orders = (int)($row[DailyCounters::DIRECT] ?? 0);
-            if ($n < self::MINIMUM || $orders < 0 || $orders > $n || (int)($row[DailyCounters::HOSTED] ?? 0) > 0) {
+            $n = (int)($row[DailyCounters::MEASURABLE_DISPLAY] ?? 0);
+            $orders = (int)($row[PaidOutcomes::PAID] ?? 0);
+            if ($n < self::MINIMUM || $orders < 0 || $orders > $n || !isset($row[PaidOutcomes::PAID])) {
                 return null;
             }
             // Wilson score bounds for a single proportion at 95% confidence.

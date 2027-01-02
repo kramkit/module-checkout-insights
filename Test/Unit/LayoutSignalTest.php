@@ -10,13 +10,13 @@ class LayoutSignalTest extends TestCase
 {
     public function testBothDirectionsAndInsufficientEvidence(): void
     {
-        $a = ['displays' => 1000, 'direct_submissions' => 290];
-        $b = ['displays' => 1000, 'direct_submissions' => 500];
+        $a = ['measurable_displays' => 1000, 'paid_purchases' => 290];
+        $b = ['measurable_displays' => 1000, 'paid_purchases' => 500, 'hosted_handoffs' => 700];
         self::assertSame('alternate', LayoutSignal::leading($a, $b));
         self::assertSame('control', LayoutSignal::leading($b, $a));
-        self::assertNull(LayoutSignal::leading($a, ['displays' => 1000, 'direct_submissions' => 300]));
-        self::assertNull(LayoutSignal::leading($a, $b + ['hosted_handoffs' => 1]));
-        self::assertNull(LayoutSignal::leading($a, ['displays' => 99, 'direct_submissions' => 95]));
-        self::assertNull(LayoutSignal::leading($a, ['displays' => 101, 'direct_submissions' => 102]));
+        self::assertNull(LayoutSignal::leading($a, ['measurable_displays' => 1000, 'paid_purchases' => 300]));
+        self::assertNull(LayoutSignal::leading($a, ['measurable_displays' => 1000, 'direct_submissions' => 500]));
+        self::assertNull(LayoutSignal::leading($a, ['measurable_displays' => 99, 'paid_purchases' => 95]));
+        self::assertNull(LayoutSignal::leading($a, ['measurable_displays' => 101, 'paid_purchases' => 102]));
     }
 }

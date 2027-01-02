@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="kramkit_checkout_wallet_prepared">
+        <observer name="kramkit_checkout_insights_wallet" instance="KramKit\CheckoutInsights\Observer\WalletPrepared"/>
+    </event>
+</config>
